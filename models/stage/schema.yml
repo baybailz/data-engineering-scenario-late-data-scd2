@@ -1,15 +1,25 @@
 version: 2
 
 models:
-  - name: stg_customer
-    description: Master customers, typed and renamed.
-    columns:
-      - name: customer_id
-        data_tests: [unique, not_null]
-  - name: stg_incoming_customer
-    description: Incoming batch rows, one per line of every loaded file.
+  - name: stg_customer_region_change
+    description: Every region-change record landed so far, typed and renamed.
     columns:
       - name: record_key
         data_tests: [unique, not_null]
       - name: customer_id
+        data_tests: [not_null]
+      - name: effective_date
+        data_tests: [not_null]
+      - name: received_at
+        data_tests: [not_null]
+  - name: stg_order
+    description: Every order landed so far, typed and renamed.
+    columns:
+      - name: record_key
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: order_date
         data_tests: [not_null]

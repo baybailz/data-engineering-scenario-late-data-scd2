@@ -1,0 +1,4 @@
+record_type,customer_id,region,city,effective_date,received_at,order_id,order_date,amount
+region_change,C-104,Central,Newark,2024-01-02,2024-01-04T09:00:00,,,
+order,C-104,,,,,O-4001,2024-01-04,110.00
+order,C-102,,,,,O-4002,2024-01-04,95.00

@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""The ingest step: land the next incoming file so dbt can read it.
+"""The ingest step: land the next incoming day file so dbt can read it.
 
 On a warehouse this is a stage: PUT the file, COPY into a landing table,
 models read that. Here a dbt seed plays the landing table.
 
+Each incoming/day_NN.csv carries both feeds for that day in one file: region
+change rows and order rows, distinguished by record_type. That is the
+"parallel feed inside the same daily file" layout -- one seed, one loader,
+no coordination needed between two file drops that are supposed to land
+together.
+
 Takes the next file off state/loaded_files.json, stamps every row with
 source_file and row_num (together: record_key), and rewrites the seed from
 every file loaded so far. Rebuilding rather than appending is what makes a
-re-run safe: the seed is a pure function of the state file.
+re-run safe: the seed is a pure function of the state file, and a late or
+restated row just becomes a new line in that seed -- the dbt layer decides
+what it means.
 
-  --action load_next   stage the next file in the queue (default)
+  --action load_next   stage the next day file in the queue (default)
   --action reset       clear the queue and empty the seed
-
-Scenarios that are not "load the next batch" replace this file; keep the
---action contract so the workflow and the page need no change.
 """
 
 import argparse

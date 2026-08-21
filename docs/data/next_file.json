@@ -1,26 +1,93 @@
 {
- "name": "batch_1",
+ "name": "day_01",
  "rows": [
   {
-   "customer_id": "1003",
-   "customer_name": "Cobalt Medical",
-   "city": "Charlotte",
-   "state": "NC",
-   "segment": "enterprise"
+   "record_type": "region_change",
+   "customer_id": "C-101",
+   "region": "East",
+   "city": "Boston",
+   "effective_date": "2024-01-01",
+   "received_at": "2024-01-01T07:00:00",
+   "order_id": "",
+   "order_date": "",
+   "amount": ""
   },
   {
-   "customer_id": "1005",
-   "customer_name": "Evergreen Logistics",
-   "city": "Savannah",
-   "state": "GA",
-   "segment": "smb"
+   "record_type": "region_change",
+   "customer_id": "C-102",
+   "region": "East",
+   "city": "Providence",
+   "effective_date": "2024-01-01",
+   "received_at": "2024-01-01T07:00:00",
+   "order_id": "",
+   "order_date": "",
+   "amount": ""
   },
   {
-   "customer_id": "1006",
-   "customer_name": "Foothills Brewing",
-   "city": "Greenville",
-   "state": "SC",
-   "segment": "smb"
+   "record_type": "region_change",
+   "customer_id": "C-103",
+   "region": "West",
+   "city": "Fresno",
+   "effective_date": "2024-01-01",
+   "received_at": "2024-01-01T07:00:00",
+   "order_id": "",
+   "order_date": "",
+   "amount": ""
+  },
+  {
+   "record_type": "region_change",
+   "customer_id": "C-104",
+   "region": "East",
+   "city": "Newark",
+   "effective_date": "2024-01-01",
+   "received_at": "2024-01-01T07:00:00",
+   "order_id": "",
+   "order_date": "",
+   "amount": ""
+  },
+  {
+   "record_type": "region_change",
+   "customer_id": "C-105",
+   "region": "South",
+   "city": "Tampa",
+   "effective_date": "2024-01-01",
+   "received_at": "2024-01-01T07:00:00",
+   "order_id": "",
+   "order_date": "",
+   "amount": ""
+  },
+  {
+   "record_type": "order",
+   "customer_id": "C-101",
+   "region": "",
+   "city": "",
+   "effective_date": "",
+   "received_at": "",
+   "order_id": "O-1001",
+   "order_date": "2024-01-01",
+   "amount": "100.00"
+  },
+  {
+   "record_type": "order",
+   "customer_id": "C-103",
+   "region": "",
+   "city": "",
+   "effective_date": "",
+   "received_at": "",
+   "order_id": "O-1002",
+   "order_date": "2024-01-01",
+   "amount": "150.00"
+  },
+  {
+   "record_type": "order",
+   "customer_id": "C-105",
+   "region": "",
+   "city": "",
+   "effective_date": "",
+   "received_at": "",
+   "order_id": "O-1003",
+   "order_date": "2024-01-01",
+   "amount": "200.00"
   }
  ]
 }

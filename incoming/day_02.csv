@@ -1,0 +1,4 @@
+record_type,customer_id,region,city,effective_date,received_at,order_id,order_date,amount
+order,C-104,,,,,O-2001,2024-01-02,120.00
+order,C-104,,,,,O-2002,2024-01-02,90.00
+order,C-102,,,,,O-2003,2024-01-02,80.00

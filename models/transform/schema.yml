@@ -1,14 +1,36 @@
 version: 2
 
 models:
-  - name: trn_tbl_customer
-    description: One verdict per incoming record.
+  - name: trn_tbl_customer_region_history
+    description: >
+      Full SCD2 history per customer, rebuilt from every region-change
+      record landed so far, ordered by effective_date with late-arriving
+      and restated rows deduped by received_at.
     columns:
-      - name: record_key
-        data_tests: [unique, not_null]
-      - name: status
+      - name: customer_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+      - name: region
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: [new, duplicate_of_master, duplicate_within_incoming]
+                values: [East, West, Central, South]
+      - name: is_current
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]
+  - name: trn_tbl_order_attributed
+    description: Every order joined point-in-time to the region effective on order_date.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: region_as_of_order
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [East, West, Central, South]

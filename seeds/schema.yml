@@ -1,25 +1,22 @@
 version: 2
 
 seeds:
-  - name: crm_customer
-    description: Master customer list. Master data always wins.
-    config:
-      column_types:
-        customer_id: integer
-        customer_name: varchar
-        city: varchar
-        state: varchar
-        segment: varchar
-  - name: incoming_customer
+  - name: incoming_events
     description: >
-      Landing table for incoming batches. Rebuilt by scripts/run.py from
-      state/loaded_files.json on every run, so it is a pure function of state.
+      Landing table for incoming daily files. Rebuilt by scripts/run.py from
+      state/loaded_files.json on every run, so it is a pure function of
+      state. Carries both feeds -- region changes and orders -- from every
+      day file loaded so far, distinguished by record_type.
     config:
       column_types:
         source_file: varchar
         row_num: integer
-        customer_id: integer
-        customer_name: varchar
+        record_type: varchar
+        customer_id: varchar
+        region: varchar
         city: varchar
-        state: varchar
-        segment: varchar
+        effective_date: date
+        received_at: timestamp
+        order_id: varchar
+        order_date: date
+        amount: decimal(10,2)

@@ -1,86 +1,100 @@
 {
  "nodes": [
   {
-   "id": "trn_tbl_customer",
-   "layer": "transform",
-   "type": "model",
-   "path": "models/transform/trn_tbl_customer.sql"
-  },
-  {
-   "id": "stg_incoming_customer",
-   "layer": "stage",
-   "type": "model",
-   "path": "models/stage/stg_incoming_customer.sql"
-  },
-  {
-   "id": "stg_customer",
-   "layer": "stage",
-   "type": "model",
-   "path": "models/stage/stg_customer.sql"
-  },
-  {
    "id": "dim_customer",
    "layer": "conformed",
    "type": "model",
    "path": "models/conformed/dim_customer.sql"
   },
   {
-   "id": "dim_record_status",
+   "id": "dim_customer_region",
    "layer": "conformed",
    "type": "model",
-   "path": "models/conformed/dim_record_status.sql"
+   "path": "models/conformed/dim_customer_region.sql"
   },
   {
-   "id": "dm_customer_summary",
+   "id": "fact_order",
+   "layer": "conformed",
+   "type": "model",
+   "path": "models/conformed/fact_order.sql"
+  },
+  {
+   "id": "dm_revenue_by_region_day",
    "layer": "datamart",
    "type": "model",
-   "path": "models/datamart/dm_customer_summary.sql"
+   "path": "models/datamart/dm_revenue_by_region_day.sql"
   },
   {
-   "id": "crm_customer",
-   "layer": "seed",
-   "type": "seed",
-   "path": "seeds/crm_customer.csv"
+   "id": "trn_tbl_customer_region_history",
+   "layer": "transform",
+   "type": "model",
+   "path": "models/transform/trn_tbl_customer_region_history.sql"
   },
   {
-   "id": "incoming_customer",
+   "id": "trn_tbl_order_attributed",
+   "layer": "transform",
+   "type": "model",
+   "path": "models/transform/trn_tbl_order_attributed.sql"
+  },
+  {
+   "id": "stg_order",
+   "layer": "stage",
+   "type": "model",
+   "path": "models/stage/stg_order.sql"
+  },
+  {
+   "id": "stg_customer_region_change",
+   "layer": "stage",
+   "type": "model",
+   "path": "models/stage/stg_customer_region_change.sql"
+  },
+  {
+   "id": "incoming_events",
    "layer": "seed",
    "type": "seed",
-   "path": "seeds/incoming_customer.csv"
+   "path": "seeds/incoming_events.csv"
   }
  ],
  "edges": [
   [
-   "stg_customer",
-   "trn_tbl_customer"
-  ],
-  [
-   "stg_incoming_customer",
-   "trn_tbl_customer"
-  ],
-  [
-   "incoming_customer",
-   "stg_incoming_customer"
-  ],
-  [
-   "crm_customer",
-   "stg_customer"
-  ],
-  [
-   "stg_customer",
+   "dim_customer_region",
    "dim_customer"
   ],
   [
-   "trn_tbl_customer",
-   "dim_customer"
+   "trn_tbl_customer_region_history",
+   "dim_customer_region"
   ],
   [
-   "trn_tbl_customer",
-   "dim_record_status"
+   "trn_tbl_order_attributed",
+   "fact_order"
   ],
   [
    "dim_customer",
-   "dm_customer_summary"
+   "fact_order"
+  ],
+  [
+   "fact_order",
+   "dm_revenue_by_region_day"
+  ],
+  [
+   "stg_customer_region_change",
+   "trn_tbl_customer_region_history"
+  ],
+  [
+   "stg_order",
+   "trn_tbl_order_attributed"
+  ],
+  [
+   "trn_tbl_customer_region_history",
+   "trn_tbl_order_attributed"
+  ],
+  [
+   "incoming_events",
+   "stg_order"
+  ],
+  [
+   "incoming_events",
+   "stg_customer_region_change"
   ]
  ],
  "layers": [

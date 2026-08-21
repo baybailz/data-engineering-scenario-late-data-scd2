@@ -1,142 +1,281 @@
 {
- "crm_customer": [
+ "dim_customer": [],
+ "dim_customer__dbt_backup": [
   {
-   "customer_id": 1001,
-   "customer_name": "Acme Freight",
-   "city": "Atlanta",
-   "state": "GA",
-   "segment": "enterprise"
+   "customer_key": 6212430245200716958,
+   "customer_id": "C-102",
+   "city": "Hartford",
+   "current_region_key": 1304430048648662043,
+   "current_region": "West",
+   "dbt_run_timestamp": "2026-08-21 15:15:39.993000-04:00"
   },
   {
-   "customer_id": 1002,
-   "customer_name": "Blue Ridge Outfitters",
-   "city": "Asheville",
-   "state": "NC",
-   "segment": "smb"
+   "customer_key": 11007068808775563294,
+   "customer_id": "C-101",
+   "city": "Boston",
+   "current_region_key": 1528711398663121984,
+   "current_region": "East",
+   "dbt_run_timestamp": "2026-08-21 15:15:39.993000-04:00"
   },
   {
-   "customer_id": 1003,
-   "customer_name": "Cobalt Medical",
-   "city": "Charlotte",
-   "state": "NC",
-   "segment": "enterprise"
+   "customer_key": 12312859865741585775,
+   "customer_id": "C-105",
+   "city": "Tampa",
+   "current_region_key": 3419526110565057533,
+   "current_region": "South",
+   "dbt_run_timestamp": "2026-08-21 15:15:39.993000-04:00"
   },
   {
-   "customer_id": 1004,
-   "customer_name": "Delta Farms",
-   "city": "Macon",
-   "state": "GA",
-   "segment": "smb"
+   "customer_key": 15479950780392939162,
+   "customer_id": "C-104",
+   "city": "Newark",
+   "current_region_key": 3768509758041384453,
+   "current_region": "South",
+   "dbt_run_timestamp": "2026-08-21 15:15:39.993000-04:00"
+  },
+  {
+   "customer_key": 17352865245453287434,
+   "customer_id": "C-103",
+   "city": "Fresno",
+   "current_region_key": 11613530014592233440,
+   "current_region": "West",
+   "dbt_run_timestamp": "2026-08-21 15:15:39.993000-04:00"
   }
  ],
- "dim_customer": [
+ "dim_customer_region": [],
+ "dim_customer_region__dbt_backup": [
   {
-   "customer_key": 2082349533517235128,
-   "customer_id": 1001,
-   "customer_name": "Acme Freight",
-   "city": "Atlanta",
-   "state": "GA",
-   "segment": "enterprise",
-   "source": "crm_customer",
-   "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 18:45:26.327000+00:00"
+   "customer_region_key": 1304430048648662043,
+   "customer_id": "C-102",
+   "region": "West",
+   "city": "Hartford",
+   "valid_from": "2024-01-05",
+   "valid_to": null,
+   "is_current": true,
+   "dbt_run_timestamp": "2026-08-21 15:15:39.580000-04:00"
   },
   {
-   "customer_key": 9207740599426836650,
-   "customer_id": 1003,
-   "customer_name": "Cobalt Medical",
-   "city": "Charlotte",
-   "state": "NC",
-   "segment": "enterprise",
-   "source": "crm_customer",
-   "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 18:45:26.327000+00:00"
+   "customer_region_key": 1528711398663121984,
+   "customer_id": "C-101",
+   "region": "East",
+   "city": "Boston",
+   "valid_from": "2024-01-01",
+   "valid_to": null,
+   "is_current": true,
+   "dbt_run_timestamp": "2026-08-21 15:15:39.580000-04:00"
   },
   {
-   "customer_key": 11640297415490393086,
-   "customer_id": 1004,
-   "customer_name": "Delta Farms",
-   "city": "Macon",
-   "state": "GA",
-   "segment": "smb",
-   "source": "crm_customer",
-   "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 18:45:26.327000+00:00"
+   "customer_region_key": 3419526110565057533,
+   "customer_id": "C-105",
+   "region": "South",
+   "city": "Tampa",
+   "valid_from": "2024-01-01",
+   "valid_to": null,
+   "is_current": true,
+   "dbt_run_timestamp": "2026-08-21 15:15:39.580000-04:00"
   },
   {
-   "customer_key": 15700378863967709691,
-   "customer_id": 1002,
-   "customer_name": "Blue Ridge Outfitters",
-   "city": "Asheville",
-   "state": "NC",
-   "segment": "smb",
-   "source": "crm_customer",
-   "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 18:45:26.327000+00:00"
+   "customer_region_key": 3768509758041384453,
+   "customer_id": "C-104",
+   "region": "South",
+   "city": "Newark",
+   "valid_from": "2024-01-02",
+   "valid_to": null,
+   "is_current": true,
+   "dbt_run_timestamp": "2026-08-21 15:15:39.580000-04:00"
+  },
+  {
+   "customer_region_key": 8734400830511631881,
+   "customer_id": "C-102",
+   "region": "East",
+   "city": "Providence",
+   "valid_from": "2024-01-01",
+   "valid_to": "2024-01-05",
+   "is_current": false,
+   "dbt_run_timestamp": "2026-08-21 15:15:39.580000-04:00"
+  },
+  {
+   "customer_region_key": 11613530014592233440,
+   "customer_id": "C-103",
+   "region": "West",
+   "city": "Fresno",
+   "valid_from": "2024-01-01",
+   "valid_to": null,
+   "is_current": true,
+   "dbt_run_timestamp": "2026-08-21 15:15:39.580000-04:00"
+  },
+  {
+   "customer_region_key": 17930580159012182972,
+   "customer_id": "C-104",
+   "region": "East",
+   "city": "Newark",
+   "valid_from": "2024-01-01",
+   "valid_to": "2024-01-02",
+   "is_current": false,
+   "dbt_run_timestamp": "2026-08-21 15:15:39.580000-04:00"
   }
  ],
- "dim_record_status": [],
- "dm_customer_summary": [
+ "dm_revenue_by_region_day": [],
+ "fact_order": [],
+ "fact_order__dbt_backup": [
   {
-   "segment": "enterprise",
-   "state": "GA",
-   "customers": 1,
-   "imported_customers": 0
+   "order_key": 229928387996575354,
+   "order_id": "O-1002",
+   "customer_key": 17352865245453287434,
+   "customer_id": "C-103",
+   "region_key": 11613530014592233440,
+   "region_as_of_order": "West",
+   "order_date": "2024-01-01",
+   "amount": "150.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
   },
   {
-   "segment": "enterprise",
-   "state": "NC",
-   "customers": 1,
-   "imported_customers": 0
+   "order_key": 1726742723687595484,
+   "order_id": "O-4001",
+   "customer_key": 15479950780392939162,
+   "customer_id": "C-104",
+   "region_key": 3768509758041384453,
+   "region_as_of_order": "South",
+   "order_date": "2024-01-04",
+   "amount": "110.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
   },
   {
-   "segment": "smb",
-   "state": "GA",
-   "customers": 1,
-   "imported_customers": 0
+   "order_key": 3707438377793627806,
+   "order_id": "O-5001",
+   "customer_key": 6212430245200716958,
+   "customer_id": "C-102",
+   "region_key": 1304430048648662043,
+   "region_as_of_order": "West",
+   "order_date": "2024-01-05",
+   "amount": "130.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
   },
   {
-   "segment": "smb",
-   "state": "NC",
-   "customers": 1,
-   "imported_customers": 0
+   "order_key": 3760589427795761362,
+   "order_id": "O-3001",
+   "customer_key": 15479950780392939162,
+   "customer_id": "C-104",
+   "region_key": 3768509758041384453,
+   "region_as_of_order": "South",
+   "order_date": "2024-01-03",
+   "amount": "60.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 4596190667073840414,
+   "order_id": "O-4002",
+   "customer_key": 6212430245200716958,
+   "customer_id": "C-102",
+   "region_key": 8734400830511631881,
+   "region_as_of_order": "East",
+   "order_date": "2024-01-04",
+   "amount": "95.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 6430124733495583180,
+   "order_id": "O-6001",
+   "customer_key": 15479950780392939162,
+   "customer_id": "C-104",
+   "region_key": 3768509758041384453,
+   "region_as_of_order": "South",
+   "order_date": "2024-01-06",
+   "amount": "85.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 7072303821990068839,
+   "order_id": "O-2001",
+   "customer_key": 15479950780392939162,
+   "customer_id": "C-104",
+   "region_key": 3768509758041384453,
+   "region_as_of_order": "South",
+   "order_date": "2024-01-02",
+   "amount": "120.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 7129348227714214904,
+   "order_id": "O-3002",
+   "customer_key": 11007068808775563294,
+   "customer_id": "C-101",
+   "region_key": 1528711398663121984,
+   "region_as_of_order": "East",
+   "order_date": "2024-01-03",
+   "amount": "70.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 10665967487611295123,
+   "order_id": "O-5002",
+   "customer_key": 12312859865741585775,
+   "customer_id": "C-105",
+   "region_key": 3419526110565057533,
+   "region_as_of_order": "South",
+   "order_date": "2024-01-05",
+   "amount": "75.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 12170022631343548615,
+   "order_id": "O-2002",
+   "customer_key": 15479950780392939162,
+   "customer_id": "C-104",
+   "region_key": 3768509758041384453,
+   "region_as_of_order": "South",
+   "order_date": "2024-01-02",
+   "amount": "90.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 13090951532460393317,
+   "order_id": "O-1001",
+   "customer_key": 11007068808775563294,
+   "customer_id": "C-101",
+   "region_key": 1528711398663121984,
+   "region_as_of_order": "East",
+   "order_date": "2024-01-01",
+   "amount": "100.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 14145085558622155372,
+   "order_id": "O-6002",
+   "customer_key": 17352865245453287434,
+   "customer_id": "C-103",
+   "region_key": 11613530014592233440,
+   "region_as_of_order": "West",
+   "order_date": "2024-01-06",
+   "amount": "60.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 14482719865045123777,
+   "order_id": "O-1003",
+   "customer_key": 12312859865741585775,
+   "customer_id": "C-105",
+   "region_key": 3419526110565057533,
+   "region_as_of_order": "South",
+   "order_date": "2024-01-01",
+   "amount": "200.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
+  },
+  {
+   "order_key": 16209310999569254364,
+   "order_id": "O-2003",
+   "customer_key": 6212430245200716958,
+   "customer_id": "C-102",
+   "region_key": 8734400830511631881,
+   "region_as_of_order": "East",
+   "order_date": "2024-01-02",
+   "amount": "80.00",
+   "dbt_run_timestamp": "2026-08-21 15:15:40.296000-04:00"
   }
  ],
- "incoming_customer": [],
- "stg_customer": [
-  {
-   "customer_id": 1001,
-   "customer_name": "Acme Freight",
-   "city": "Atlanta",
-   "state": "GA",
-   "segment": "enterprise",
-   "source": "crm_customer"
-  },
-  {
-   "customer_id": 1002,
-   "customer_name": "Blue Ridge Outfitters",
-   "city": "Asheville",
-   "state": "NC",
-   "segment": "smb",
-   "source": "crm_customer"
-  },
-  {
-   "customer_id": 1003,
-   "customer_name": "Cobalt Medical",
-   "city": "Charlotte",
-   "state": "NC",
-   "segment": "enterprise",
-   "source": "crm_customer"
-  },
-  {
-   "customer_id": 1004,
-   "customer_name": "Delta Farms",
-   "city": "Macon",
-   "state": "GA",
-   "segment": "smb",
-   "source": "crm_customer"
-  }
- ],
- "stg_incoming_customer": [],
- "trn_tbl_customer": []
+ "incoming_events": [],
+ "stg_customer_region_change": [],
+ "stg_order": [],
+ "trn_tbl_customer_region_history": [],
+ "trn_tbl_order_attributed": []
 }

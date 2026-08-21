@@ -1,0 +1,4 @@
+record_type,customer_id,region,city,effective_date,received_at,order_id,order_date,amount
+region_change,C-102,West,Hartford,2024-01-05,2024-01-05T08:00:00,,,
+order,C-102,,,,,O-5001,2024-01-05,130.00
+order,C-105,,,,,O-5002,2024-01-05,75.00

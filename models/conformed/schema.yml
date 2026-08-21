@@ -1,30 +1,75 @@
-# Conformed contracts: keys are unique and never null, every status is one
-# of a closed list, and every imported row traces back to an incoming record.
+# Conformed contracts: keys are unique and never null, every region is one
+# of a closed list, every order traces back to a customer and a region row.
 version: 2
 
 models:
+  - name: dim_customer_region
+    description: SCD2 history of a customer's sales region. valid_to is null on the current row.
+    columns:
+      - name: customer_region_key
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: region
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [East, West, Central, South]
+      - name: valid_from
+        data_tests: [not_null]
+      - name: is_current
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]
+
   - name: dim_customer
-    description: The customer dimension, master plus imported rows.
+    description: One row per customer, current region only.
     columns:
       - name: customer_key
         data_tests: [unique, not_null]
       - name: customer_id
         data_tests: [unique, not_null]
-      - name: customer_name
-        data_tests: [not_null]
-  - name: dim_record_status
-    description: Disposition of every incoming record.
-    columns:
-      - name: record_key
+      - name: current_region_key
         data_tests:
-          - unique
           - not_null
           - relationships:
               arguments:
-                to: ref('stg_incoming_customer')
-                field: record_key
-      - name: status
+                to: ref('dim_customer_region')
+                field: customer_region_key
+      - name: current_region
         data_tests:
+          - not_null
           - accepted_values:
               arguments:
-                values: [new, duplicate_of_master, duplicate_within_incoming]
+                values: [East, West, Central, South]
+
+  - name: fact_order
+    description: One row per order, region as of order_date (point-in-time, not current).
+    columns:
+      - name: order_key
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: region_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer_region')
+                field: customer_region_key
+      - name: region_as_of_order
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [East, West, Central, South]
