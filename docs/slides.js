@@ -55,10 +55,7 @@ window.SLIDES = [
         <span class="schip">duckdb</span><span class="schip">github actions</span>
         <span class="schip">scd2</span>
       </div>
-      <p class="lead">Customers move between sales regions. A daily feed reports the moves, but a
-        region change can arrive days after it took effect, and a later file can correct an
-        earlier one. Every order has to land in the region that was true on its own order date,
-        and a late row has to repair exactly the history it touches.</p>
+      <div class="whw"><span class="whw-k">What</span><span>Customers move between sales regions, but the news can arrive days late, and a later file can correct an earlier one.</span><span class="whw-k">How</span><span>The pipeline keeps a dated history of each customer's region and books every order to the region that was true on its order date. A late change repairs the past.</span><span class="whw-k">Why</span><span>Without this, regional sales numbers are quietly wrong and nobody can say which days. Here the history repairs itself and the repair is visible.</span></div>
       <div class="byline">${esc(S.CFG.author)}</div>
     </div>`;}},
 
