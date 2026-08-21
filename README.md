@@ -45,23 +45,22 @@ recomputes. Nothing detects lateness and branches.
    the rows for the customer it touched. `dm_revenue_by_region_day` reads the result.
 
 Hand-rolled SCD2 over a full change feed, not a dbt snapshot. This source reports
-*changes with a date attached*, so replaying them all by effective_date is simpler and
-deterministic, and it handles late data by construction. A snapshot is the right tool
-when the source reports current state only and dbt has to diff two runs to find what
-moved. Which one applies depends on what the upstream feed gives you.
+*changes with a date attached*, so replaying them all by effective_date is deterministic
+and handles late data by construction. A snapshot is the right tool when the source
+reports current state only and dbt has to diff two runs to find what moved.
 
 ## Layout
 
 ```
-incoming/day_NN.csv        region changes + orders for one day, tagged by record_type
-scripts/run.py              land the next day file
-scripts/scenario.py         headline numbers, log rows, the hard-part JSON
-models/stage/                stg_customer_region_change · stg_order
-models/transform/            trn_tbl_customer_region_history (SCD2) · trn_tbl_order_attributed
-models/conformed/            dim_customer_region (SCD2) · dim_customer · fact_order
-models/datamart/             dm_revenue_by_region_day
-tests/                       no overlapping validity ranges · exactly one current row per customer
-docs/                        the presentation and console, published by Pages
+incoming/day_NN.csv     region changes + orders for one day, tagged by record_type
+scripts/run.py          land the next day file
+scripts/scenario.py     headline numbers, log rows, the hard-part JSON
+models/stage/           stg_customer_region_change · stg_order
+models/transform/       trn_tbl_customer_region_history (SCD2) · trn_tbl_order_attributed
+models/conformed/       dim_customer_region (SCD2) · dim_customer · fact_order
+models/datamart/        dm_revenue_by_region_day
+tests/                  no overlapping validity ranges · exactly one current row per customer
+docs/                   the presentation and console, published by Pages
 ```
 
 ## Run it
