@@ -1,93 +1,38 @@
 {
- "name": "day_01",
+ "name": "day_02",
  "rows": [
   {
-   "record_type": "region_change",
-   "customer_id": "C-101",
-   "region": "East",
-   "city": "Boston",
-   "effective_date": "2024-01-01",
-   "received_at": "2024-01-01T07:00:00",
-   "order_id": "",
-   "order_date": "",
-   "amount": ""
-  },
-  {
-   "record_type": "region_change",
-   "customer_id": "C-102",
-   "region": "East",
-   "city": "Providence",
-   "effective_date": "2024-01-01",
-   "received_at": "2024-01-01T07:00:00",
-   "order_id": "",
-   "order_date": "",
-   "amount": ""
-  },
-  {
-   "record_type": "region_change",
-   "customer_id": "C-103",
-   "region": "West",
-   "city": "Fresno",
-   "effective_date": "2024-01-01",
-   "received_at": "2024-01-01T07:00:00",
-   "order_id": "",
-   "order_date": "",
-   "amount": ""
-  },
-  {
-   "record_type": "region_change",
+   "record_type": "order",
    "customer_id": "C-104",
-   "region": "East",
-   "city": "Newark",
-   "effective_date": "2024-01-01",
-   "received_at": "2024-01-01T07:00:00",
-   "order_id": "",
-   "order_date": "",
-   "amount": ""
-  },
-  {
-   "record_type": "region_change",
-   "customer_id": "C-105",
-   "region": "South",
-   "city": "Tampa",
-   "effective_date": "2024-01-01",
-   "received_at": "2024-01-01T07:00:00",
-   "order_id": "",
-   "order_date": "",
-   "amount": ""
-  },
-  {
-   "record_type": "order",
-   "customer_id": "C-101",
    "region": "",
    "city": "",
    "effective_date": "",
    "received_at": "",
-   "order_id": "O-1001",
-   "order_date": "2024-01-01",
-   "amount": "100.00"
+   "order_id": "O-2001",
+   "order_date": "2024-01-02",
+   "amount": "120.00"
   },
   {
    "record_type": "order",
-   "customer_id": "C-103",
+   "customer_id": "C-104",
    "region": "",
    "city": "",
    "effective_date": "",
    "received_at": "",
-   "order_id": "O-1002",
-   "order_date": "2024-01-01",
-   "amount": "150.00"
+   "order_id": "O-2002",
+   "order_date": "2024-01-02",
+   "amount": "90.00"
   },
   {
    "record_type": "order",
-   "customer_id": "C-105",
+   "customer_id": "C-102",
    "region": "",
    "city": "",
    "effective_date": "",
    "received_at": "",
-   "order_id": "O-1003",
-   "order_date": "2024-01-01",
-   "amount": "200.00"
+   "order_id": "O-2003",
+   "order_date": "2024-01-02",
+   "amount": "80.00"
   }
  ]
 }

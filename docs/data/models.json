@@ -90,7 +90,7 @@
   },
   {
    "path": "seeds/incoming_events.csv",
-   "sql": "source_file,row_num,record_type,customer_id,region,city,effective_date,received_at,order_id,order_date,amount\n"
+   "sql": "source_file,row_num,record_type,customer_id,region,city,effective_date,received_at,order_id,order_date,amount\nday_01,1,region_change,C-101,East,Boston,2024-01-01,2024-01-01T07:00:00,,,\nday_01,2,region_change,C-102,East,Providence,2024-01-01,2024-01-01T07:00:00,,,\nday_01,3,region_change,C-103,West,Fresno,2024-01-01,2024-01-01T07:00:00,,,\nday_01,4,region_change,C-104,East,Newark,2024-01-01,2024-01-01T07:00:00,,,\nday_01,5,region_change,C-105,South,Tampa,2024-01-01,2024-01-01T07:00:00,,,\nday_01,6,order,C-101,,,,,O-1001,2024-01-01,100.00\nday_01,7,order,C-103,,,,,O-1002,2024-01-01,150.00\nday_01,8,order,C-105,,,,,O-1003,2024-01-01,200.00\n"
   },
   {
    "path": "seeds/schema.yml",
