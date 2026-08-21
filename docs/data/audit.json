@@ -2,193 +2,25 @@
  {
   "model_name": "dm_revenue_by_region_day",
   "row_count": 0,
-  "invocation_id": "47ba02db-4318-4ae2-ae1b-10daa67dac48",
-  "loaded_at": "2026-08-21 15:17:45.969000"
+  "invocation_id": "86f4c231-7fb8-4510-a6ba-86e56299d03f",
+  "loaded_at": "2026-08-21 19:19:37.242000"
  },
  {
   "model_name": "fact_order",
   "row_count": 0,
-  "invocation_id": "47ba02db-4318-4ae2-ae1b-10daa67dac48",
-  "loaded_at": "2026-08-21 15:17:45.576000"
+  "invocation_id": "86f4c231-7fb8-4510-a6ba-86e56299d03f",
+  "loaded_at": "2026-08-21 19:19:36.921000"
  },
  {
   "model_name": "dim_customer",
   "row_count": 0,
-  "invocation_id": "47ba02db-4318-4ae2-ae1b-10daa67dac48",
-  "loaded_at": "2026-08-21 15:17:45.247000"
+  "invocation_id": "86f4c231-7fb8-4510-a6ba-86e56299d03f",
+  "loaded_at": "2026-08-21 19:19:36.662000"
  },
  {
   "model_name": "dim_customer_region",
   "row_count": 0,
-  "invocation_id": "47ba02db-4318-4ae2-ae1b-10daa67dac48",
-  "loaded_at": "2026-08-21 15:17:44.686000"
- },
- {
-  "model_name": "dm_revenue_by_region_day",
-  "row_count": 13,
-  "invocation_id": "4b58151c-0492-427b-ba79-60e151a8a113",
-  "loaded_at": "2026-08-21 15:15:40.593000"
- },
- {
-  "model_name": "fact_order",
-  "row_count": 14,
-  "invocation_id": "4b58151c-0492-427b-ba79-60e151a8a113",
-  "loaded_at": "2026-08-21 15:15:40.300000"
- },
- {
-  "model_name": "dim_customer",
-  "row_count": 5,
-  "invocation_id": "4b58151c-0492-427b-ba79-60e151a8a113",
-  "loaded_at": "2026-08-21 15:15:39.996000"
- },
- {
-  "model_name": "dim_customer_region",
-  "row_count": 7,
-  "invocation_id": "4b58151c-0492-427b-ba79-60e151a8a113",
-  "loaded_at": "2026-08-21 15:15:39.590000"
- },
- {
-  "model_name": "dm_revenue_by_region_day",
-  "row_count": 11,
-  "invocation_id": "c8abbb22-2e86-4068-8168-a65f6383b674",
-  "loaded_at": "2026-08-21 15:15:34.521000"
- },
- {
-  "model_name": "fact_order",
-  "row_count": 12,
-  "invocation_id": "c8abbb22-2e86-4068-8168-a65f6383b674",
-  "loaded_at": "2026-08-21 15:15:33.963000"
- },
- {
-  "model_name": "dim_customer",
-  "row_count": 5,
-  "invocation_id": "c8abbb22-2e86-4068-8168-a65f6383b674",
-  "loaded_at": "2026-08-21 15:15:33.568000"
- },
- {
-  "model_name": "dim_customer_region",
-  "row_count": 7,
-  "invocation_id": "c8abbb22-2e86-4068-8168-a65f6383b674",
-  "loaded_at": "2026-08-21 15:15:32.902000"
- },
- {
-  "model_name": "dm_revenue_by_region_day",
-  "row_count": 9,
-  "invocation_id": "850f9795-289c-4d79-9ba4-ba1562ba2f19",
-  "loaded_at": "2026-08-21 15:15:26.628000"
- },
- {
-  "model_name": "fact_order",
-  "row_count": 10,
-  "invocation_id": "850f9795-289c-4d79-9ba4-ba1562ba2f19",
-  "loaded_at": "2026-08-21 15:15:26.182000"
- },
- {
-  "model_name": "dim_customer",
-  "row_count": 5,
-  "invocation_id": "850f9795-289c-4d79-9ba4-ba1562ba2f19",
-  "loaded_at": "2026-08-21 15:15:25.817000"
- },
- {
-  "model_name": "dim_customer_region",
-  "row_count": 6,
-  "invocation_id": "850f9795-289c-4d79-9ba4-ba1562ba2f19",
-  "loaded_at": "2026-08-21 15:15:25.155000"
- },
- {
-  "model_name": "dm_revenue_by_region_day",
-  "row_count": 5,
-  "invocation_id": "4722a16e-97df-4f0d-b2ee-d5c2f555f390",
-  "loaded_at": "2026-08-21 15:15:19.311000"
- },
- {
-  "model_name": "fact_order",
-  "row_count": 8,
-  "invocation_id": "4722a16e-97df-4f0d-b2ee-d5c2f555f390",
-  "loaded_at": "2026-08-21 15:15:18.820000"
- },
- {
-  "model_name": "dim_customer",
-  "row_count": 5,
-  "invocation_id": "4722a16e-97df-4f0d-b2ee-d5c2f555f390",
-  "loaded_at": "2026-08-21 15:15:18.449000"
- },
- {
-  "model_name": "dim_customer_region",
-  "row_count": 5,
-  "invocation_id": "4722a16e-97df-4f0d-b2ee-d5c2f555f390",
-  "loaded_at": "2026-08-21 15:15:17.830000"
- },
- {
-  "model_name": "dm_revenue_by_region_day",
-  "row_count": 4,
-  "invocation_id": "046280ef-abaf-44d0-bcb9-f59abddbfb25",
-  "loaded_at": "2026-08-21 15:15:12.256000"
- },
- {
-  "model_name": "fact_order",
-  "row_count": 6,
-  "invocation_id": "046280ef-abaf-44d0-bcb9-f59abddbfb25",
-  "loaded_at": "2026-08-21 15:15:11.810000"
- },
- {
-  "model_name": "dim_customer",
-  "row_count": 5,
-  "invocation_id": "046280ef-abaf-44d0-bcb9-f59abddbfb25",
-  "loaded_at": "2026-08-21 15:15:11.422000"
- },
- {
-  "model_name": "dim_customer_region",
-  "row_count": 5,
-  "invocation_id": "046280ef-abaf-44d0-bcb9-f59abddbfb25",
-  "loaded_at": "2026-08-21 15:15:10.780000"
- },
- {
-  "model_name": "dm_revenue_by_region_day",
-  "row_count": 3,
-  "invocation_id": "0590b25b-1600-400c-8553-616c99f37b9e",
-  "loaded_at": "2026-08-21 15:15:04.503000"
- },
- {
-  "model_name": "fact_order",
-  "row_count": 3,
-  "invocation_id": "0590b25b-1600-400c-8553-616c99f37b9e",
-  "loaded_at": "2026-08-21 15:15:04.094000"
- },
- {
-  "model_name": "dim_customer",
-  "row_count": 5,
-  "invocation_id": "0590b25b-1600-400c-8553-616c99f37b9e",
-  "loaded_at": "2026-08-21 15:15:03.721000"
- },
- {
-  "model_name": "dim_customer_region",
-  "row_count": 5,
-  "invocation_id": "0590b25b-1600-400c-8553-616c99f37b9e",
-  "loaded_at": "2026-08-21 15:15:03.093000"
- },
- {
-  "model_name": "dm_revenue_by_region_day",
-  "row_count": 0,
-  "invocation_id": "7defbe83-d7d3-4aa7-93b6-cb8dda612188",
-  "loaded_at": "2026-08-21 15:14:57.834000"
- },
- {
-  "model_name": "fact_order",
-  "row_count": 0,
-  "invocation_id": "7defbe83-d7d3-4aa7-93b6-cb8dda612188",
-  "loaded_at": "2026-08-21 15:14:57.440000"
- },
- {
-  "model_name": "dim_customer",
-  "row_count": 0,
-  "invocation_id": "7defbe83-d7d3-4aa7-93b6-cb8dda612188",
-  "loaded_at": "2026-08-21 15:14:57.081000"
- },
- {
-  "model_name": "dim_customer_region",
-  "row_count": 0,
-  "invocation_id": "7defbe83-d7d3-4aa7-93b6-cb8dda612188",
-  "loaded_at": "2026-08-21 15:14:56.613000"
+  "invocation_id": "86f4c231-7fb8-4510-a6ba-86e56299d03f",
+  "loaded_at": "2026-08-21 19:19:36.237000"
  }
 ]

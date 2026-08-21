@@ -1,30 +1,6 @@
 {
  "nodes": [
   {
-   "id": "dim_customer",
-   "layer": "conformed",
-   "type": "model",
-   "path": "models/conformed/dim_customer.sql"
-  },
-  {
-   "id": "dim_customer_region",
-   "layer": "conformed",
-   "type": "model",
-   "path": "models/conformed/dim_customer_region.sql"
-  },
-  {
-   "id": "fact_order",
-   "layer": "conformed",
-   "type": "model",
-   "path": "models/conformed/fact_order.sql"
-  },
-  {
-   "id": "dm_revenue_by_region_day",
-   "layer": "datamart",
-   "type": "model",
-   "path": "models/datamart/dm_revenue_by_region_day.sql"
-  },
-  {
    "id": "trn_tbl_customer_region_history",
    "layer": "transform",
    "type": "model",
@@ -37,16 +13,40 @@
    "path": "models/transform/trn_tbl_order_attributed.sql"
   },
   {
+   "id": "stg_customer_region_change",
+   "layer": "stage",
+   "type": "model",
+   "path": "models/stage/stg_customer_region_change.sql"
+  },
+  {
    "id": "stg_order",
    "layer": "stage",
    "type": "model",
    "path": "models/stage/stg_order.sql"
   },
   {
-   "id": "stg_customer_region_change",
-   "layer": "stage",
+   "id": "fact_order",
+   "layer": "conformed",
    "type": "model",
-   "path": "models/stage/stg_customer_region_change.sql"
+   "path": "models/conformed/fact_order.sql"
+  },
+  {
+   "id": "dim_customer",
+   "layer": "conformed",
+   "type": "model",
+   "path": "models/conformed/dim_customer.sql"
+  },
+  {
+   "id": "dim_customer_region",
+   "layer": "conformed",
+   "type": "model",
+   "path": "models/conformed/dim_customer_region.sql"
+  },
+  {
+   "id": "dm_revenue_by_region_day",
+   "layer": "datamart",
+   "type": "model",
+   "path": "models/datamart/dm_revenue_by_region_day.sql"
   },
   {
    "id": "incoming_events",
@@ -56,26 +56,6 @@
   }
  ],
  "edges": [
-  [
-   "dim_customer_region",
-   "dim_customer"
-  ],
-  [
-   "trn_tbl_customer_region_history",
-   "dim_customer_region"
-  ],
-  [
-   "trn_tbl_order_attributed",
-   "fact_order"
-  ],
-  [
-   "dim_customer",
-   "fact_order"
-  ],
-  [
-   "fact_order",
-   "dm_revenue_by_region_day"
-  ],
   [
    "stg_customer_region_change",
    "trn_tbl_customer_region_history"
@@ -90,11 +70,31 @@
   ],
   [
    "incoming_events",
-   "stg_order"
+   "stg_customer_region_change"
   ],
   [
    "incoming_events",
-   "stg_customer_region_change"
+   "stg_order"
+  ],
+  [
+   "trn_tbl_order_attributed",
+   "fact_order"
+  ],
+  [
+   "dim_customer",
+   "fact_order"
+  ],
+  [
+   "dim_customer_region",
+   "dim_customer"
+  ],
+  [
+   "trn_tbl_customer_region_history",
+   "dim_customer_region"
+  ],
+  [
+   "fact_order",
+   "dm_revenue_by_region_day"
   ]
  ],
  "layers": [
