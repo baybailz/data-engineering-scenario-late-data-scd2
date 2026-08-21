@@ -1,24 +1,23 @@
 {
- "generated_at": "2026-08-21T19:20:20+00:00",
- "files_loaded": [
-  "day_01"
- ],
+ "generated_at": "2026-08-21T19:21:51+00:00",
+ "files_loaded": [],
  "files_pending": [
+  "day_01",
   "day_02",
   "day_03",
   "day_04",
   "day_05",
   "day_06"
  ],
- "next_file": "day_02",
+ "next_file": "day_01",
  "row_counts": {
-  "dim_customer_region": 5,
-  "fact_order": 3,
-  "dim_customer": 5,
-  "dm_revenue_by_region_day": 3
+  "dim_customer_region": 0,
+  "fact_order": 0,
+  "dim_customer": 0,
+  "dm_revenue_by_region_day": 0
  },
- "customers_total": 5,
- "region_history_rows": 5,
- "orders_total": 3,
+ "customers_total": 0,
+ "region_history_rows": 0,
+ "orders_total": 0,
  "orders_reattributed_last_run": 0
 }

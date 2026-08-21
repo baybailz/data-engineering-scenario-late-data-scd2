@@ -1,29 +1,4 @@
 {
- "rows": [
-  {
-   "order_id": "O-1001",
-   "customer_id": "C-101",
-   "order_date": "2024-01-01",
-   "region_current": "East",
-   "region_as_of_order": "East",
-   "wrong": false
-  },
-  {
-   "order_id": "O-1002",
-   "customer_id": "C-103",
-   "order_date": "2024-01-01",
-   "region_current": "West",
-   "region_as_of_order": "West",
-   "wrong": false
-  },
-  {
-   "order_id": "O-1003",
-   "customer_id": "C-105",
-   "order_date": "2024-01-01",
-   "region_current": "South",
-   "region_as_of_order": "South",
-   "wrong": false
-  }
- ],
+ "rows": [],
  "wrong_count": 0
 }
