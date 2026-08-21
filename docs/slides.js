@@ -56,9 +56,9 @@ window.SLIDES = [
         <span class="schip">scd2</span>
       </div>
       <p class="lead">Customers move between sales regions. A daily feed reports the moves, but a
-        region change can arrive days after it actually took effect, and a later file can correct
-        an earlier one. Every order has to land in the region that was true on its own order date,
-        and a late row has to repair exactly the history it touches, nothing more.</p>
+        region change can arrive days after it took effect, and a later file can correct an
+        earlier one. Every order has to land in the region that was true on its own order date,
+        and a late row has to repair exactly the history it touches.</p>
       <div class="byline">${esc(S.CFG.author)}</div>
     </div>`;}},
 
@@ -67,36 +67,28 @@ window.SLIDES = [
       <div class="ptsec">What I assumed</div>
       <ul class="pointlist">
         <li><span class="pt">1</span><span><b>effective_date, not received_at, is truth.</b> A row
-          that lands on day 4 but says "effective day 2" changes what day 2 looked like, retroactively.</span></li>
+          landing on day 4 effective day 2 changes what day 2 looked like.</span></li>
         <li><span class="pt">2</span><span><b>Two rows can share an effective_date.</b> That is a
-          restatement of the same change, not a second one. ${m('received_at')} breaks the tie.</span></li>
+          restatement, not a second change: ${m('received_at')} breaks the tie.</span></li>
         <li><span class="pt">3</span><span><b>Orders never move dates.</b> Only the region history
           is late; ${m('order_date')} is fixed the moment an order is placed.</span></li>
         <li><span class="pt">4</span><span><b>One file, two feeds.</b> Region changes and orders
-          arrive in the same daily file, distinguished by ${m('record_type')} -- no coordination
-          needed between two drops that are supposed to land together.</span></li>
+          arrive in the same daily file, distinguished by ${m('record_type')}.</span></li>
       </ul>
       <div class="ptsec">How it is built</div>
       <ul class="pointlist">
         <li><span class="pt">1</span><span><b>Hand-rolled SCD2, not a dbt snapshot.</b>
-          ${m('trn_tbl_customer_region_history')} rebuilds the full sequence from every landed
-          change with window functions ordered by effective_date, every run. Snapshots diff
-          "current state" between two runs -- exactly what a source that reports current state
-          gives you, but not what this feed gives: it reports changes with a date attached, so
-          replaying all of them is simpler and deterministic. A snapshot is the right tool the day
-          the source stops sending history and starts sending current-state-only.</span></li>
+          ${m('trn_tbl_customer_region_history')} replays every landed change by effective_date
+          with window functions, every run.</span></li>
         <li><span class="pt">2</span><span><b>Point-in-time join, not "current region".</b>
           ${m('fact_order')} joins each order to the region row whose validity window contains
-          ${m('order_date')}. Joining to "the customer's region today" is the bug this whole
-          pipeline exists to avoid.</span></li>
-        <li><span class="pt">3</span><span><b>Late data repairs by construction.</b> The transform
-          layer recomputes every run from all landed data, so a late or restated row just slots
-          into the sequence by date. Nothing detects lateness and branches; the window functions
-          make it a non-event.</span></li>
+          ${m('order_date')}.</span></li>
+        <li><span class="pt">3</span><span><b>Late data repairs by construction.</b> A late or
+          restated row slots into the sequence by date; nothing detects lateness and
+          branches.</span></li>
         <li><span class="pt">4</span><span><b>Incremental where it publishes.</b>
           ${m('dim_customer_region')} and ${m('fact_order')} are incremental, delete+insert on
-          ${m('customer_id')}: a repair replaces exactly the rows for the customers it touched.
-          Reset passes ${m('--full-refresh')}.</span></li>
+          ${m('customer_id')}: a repair replaces only the customers it touched.</span></li>
       </ul>`;}},
 
   {id:'arch', kicker:'THE ARCHITECTURE', render(){
@@ -140,7 +132,7 @@ window.SLIDES = [
       </tr>`).join('');
     return `<h2>The result</h2>
       <p class="lead">${m('select * from dim_customer_region order by customer_id, valid_from')}
-        -- the full SCD2 history, after every day landed so far.</p>
+        &mdash; the full SCD2 history, after every day landed so far.</p>
       <div class="verdicts scrollbox"><table><thead><tr>
         <th>Customer</th><th>Region</th><th>City</th><th>Valid from</th><th>Valid to</th><th>Status</th>
       </tr></thead><tbody>${body}</tbody></table></div>`;}},
@@ -182,9 +174,9 @@ window.SLIDES = [
       <p class="lead">Every order, joined two ways: to the customer's <b>current</b> region
         (${m("dim_customer.current_region")}), and to the region <b>effective on order_date</b>
         (${m('fact_order.region_as_of_order')}). They disagree for
-        <b>${ac.wrong_count}</b> order${ac.wrong_count===1?'':'s'} -- every order placed before a
-        customer's most recent real region change. That mistake exists even with no late data at
-        all; it is why the join is point-in-time by default, not an exception for stale rows.</p>
+        <b>${ac.wrong_count}</b> order${ac.wrong_count===1?'':'s'}: every order placed before a
+        customer's most recent real region change. That mistake needs no late data at all, which
+        is why the join is point-in-time by default.</p>
       <div class="verdicts scrollbox"><table><thead><tr>
         <th>Order</th><th>Customer</th><th>Order date</th><th>Current region</th>
         <th>Region as of order</th><th>Naive join</th>

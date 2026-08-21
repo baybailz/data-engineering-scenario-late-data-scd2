@@ -15,7 +15,7 @@ workflow that runs the real pipeline and publishes the result back to the page.
 Day 4 lands a region change for customer C-104: effective day 2, three days late.
 Orders placed on day 2 and day 3 were attributed to the wrong region until this row
 arrived. Day 6 lands a second row for the *same* customer and the *same*
-effective_date, with a different region — a correction to the correction, not a new
+effective_date, with a different region: a correction to the correction, not a new
 change.
 
 | Region change | effective_date | received_at | Meaning |
@@ -24,14 +24,13 @@ change.
 | C-104 → South | day 2 | day 6 | restatement: same window, corrected value |
 
 Same effective_date, later received_at wins. The transform layer rebuilds the whole
-customer's SCD2 history from every landed change, ordered by effective_date, every
-run — so a late or restated row just slots into the sequence and every validity range
-after it recomputes. Nothing detects lateness and branches; the window functions make
-it a non-event.
+customer's SCD2 history from every landed change, ordered by effective_date, on every
+run. A late or restated row slots into the sequence and every validity range after it
+recomputes. Nothing detects lateness and branches.
 
 ## How it works
 
-1. **Land one day.** `scripts/run.py` stages the next `incoming/day_NN.csv` — one file
+1. **Land one day.** `scripts/run.py` stages the next `incoming/day_NN.csv`. One file
    carries both feeds, region changes and orders, tagged by `record_type`.
 2. **Stage.** `stg_customer_region_change` and `stg_order` split the landed rows back
    into the two feeds, typed and renamed.
@@ -39,18 +38,17 @@ it a non-event.
    by `received_at`, then sequences what remains into `valid_from` / `valid_to`
    windows with a window function.
 4. **Attribute point-in-time.** `trn_tbl_order_attributed` joins every order to the
-   region window that contains its `order_date` — never the customer's current
+   region window that contains its `order_date`, never the customer's current
    region.
 5. **Publish.** `dim_customer_region` (SCD2) and `fact_order` (region as of order
    date) are incremental, delete+insert on `customer_id`: a repair replaces exactly
    the rows for the customer it touched. `dm_revenue_by_region_day` reads the result.
 
-Hand-rolled SCD2 over a full change feed, not a dbt snapshot: the source here reports
-*changes with a date attached*, so replaying all of them by effective_date is simpler
-and deterministic, and it handles late data by construction. A snapshot fits the day
-the source instead reports current-state-only and dbt has to diff two runs to find
-what moved — worth knowing both, since which one applies depends entirely on what the
-upstream feed gives you.
+Hand-rolled SCD2 over a full change feed, not a dbt snapshot. This source reports
+*changes with a date attached*, so replaying them all by effective_date is simpler and
+deterministic, and it handles late data by construction. A snapshot is the right tool
+when the source reports current state only and dbt has to diff two runs to find what
+moved. Which one applies depends on what the upstream feed gives you.
 
 ## Layout
 
