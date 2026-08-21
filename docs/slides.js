@@ -75,7 +75,7 @@ window.SLIDES = [
         <li><span class="pt">4</span><span><b>One file, two feeds.</b> Region changes and orders
           arrive in the same daily file, distinguished by ${m('record_type')}.</span></li>
       </ul>
-      <div class="ptsec">How it is built</div>
+      <div class="ptsec">How I built it</div>
       <ul class="pointlist">
         <li><span class="pt">1</span><span><b>Hand-rolled SCD2, not a dbt snapshot.</b>
           ${m('trn_tbl_customer_region_history')} replays every landed change by effective_date
