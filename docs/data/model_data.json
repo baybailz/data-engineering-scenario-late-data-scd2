@@ -1,8 +1,11 @@
 {
  "dim_customer": [],
+ "dim_customer__dbt_backup": [],
  "dim_customer_region": [],
+ "dim_customer_region__dbt_backup": [],
  "dm_revenue_by_region_day": [],
  "fact_order": [],
+ "fact_order__dbt_backup": [],
  "incoming_events": [],
  "stg_customer_region_change": [],
  "stg_order": [],
